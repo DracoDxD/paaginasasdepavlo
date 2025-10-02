@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prótesis - Inicio</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">PRÓTESIS</div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="informacion.html">Información</a></li>
+                <li><a href="causales.html">Causales</a></li>
+                <li><a href="timeline.html">Línea de Tiempo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="portada">
+        <h1>PRÓTESIS</h1>
+        <p>Historia, Evolución y Avances Tecnológicos</p>
+        <div class="cta-buttons">
+            <a href="informacion.html" class="cta-button btn-primary">Explorar</a>
+            <a href="timeline.html" class="cta-button btn-secondary">Ver Historia</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-names">Bautista Calvo - Carmela Urbani</div>
+        <div class="footer-class">6to D Informática</div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            // Alterna la clase 'active' para desplegar/ocultar el menú
+            navLinks.classList.toggle('active');
+        }
+
+        // Cierra el menú hamburguesa cuando se hace clic en un enlace (UX)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

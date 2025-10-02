@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Línea de Tiempo - Prótesis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        /* Menú de Navegación */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #3b82f6;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #3b82f6;
+            transition: all 0.3s ease;
+        }
+
+        /* Contenido */
+        .content {
+            padding: 120px 20px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.6s ease 0.2s backwards;
+        }
+
+        /* Línea de Tiempo */
+        .timeline {
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: #3b82f6;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            position: relative;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.8s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.9s; }
+        .timeline-item:nth-child(8) { animation-delay: 1s; }
+
+        .timeline-content {
+            width: 45%;
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .timeline-content h3 {
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .timeline-content p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            order: 2;
+        }
+
+        .timeline-year {
+            width: 45%;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            order: 1;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 4px solid #0f172a;
+            z-index: 1;
+        }
+
+        /* Pie de Página */
+        footer {
+            background: #1e293b;
+            padding: 2rem;
+            text-align: center;
+            border-top: 2px solid #3b82f6;
+            margin-top: 4rem;
+        }
+
+        .footer-names {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-class {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1rem; }
+            
+            .timeline::before { left: 20px; }
+            .timeline-item { 
+                flex-direction: column; 
+                align-items: flex-start; 
+            }
+            .timeline-content, .timeline-year { 
+                width: calc(100% - 60px); 
+                margin-left: 60px; 
+            }
+            .timeline-dot { left: 20px; }
+            .timeline-item:nth-child(even) .timeline-content { order: 0; }
+            .timeline-item:nth-child(even) .timeline-year { order: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Menú de Navegación -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">PRÓTESIS</div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="informacion.html">Información</a></li>
+                <li><a href="causales.html">Causales</a></li>
+                <li><a href="timeline.html" class="active">Línea de Tiempo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido -->
+    <div class="content">
+        <h1>Línea de Tiempo de las Prótesis</h1>
+        <p class="subtitle">Un recorrido por la historia de las prótesis a través de los siglos</p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">3000 a.C.</div>
+                <div class="timeline-content">
+                    <h3>Primeras Prótesis</h3>
+                    <p>Se descubren las primeras prótesis de dedo del pie en momias egipcias, hechas de madera y cuero, demostrando que ya existía preocupación por restaurar la apariencia y función.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">300 a.C.</div>
+                <div class="timeline-content">
+                    <h3>Pierna Romana</h3>
+                    <p>Se crea una pierna protésica de bronce y hierro para un soldado romano, marcando el inicio de las prótesis metálicas más duraderas.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">1500</div>
+                <div class="timeline-content">
+                    <h3>Mano de Hierro</h3>
+                    <p>El caballero Götz von Berlichingen utiliza una mano protésica de hierro con dedos articulados, considerada una obra maestra de la ingeniería medieval.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">1812</div>
+                <div class="timeline-content">
+                    <h3>Brazo de Anglesey</h3>
+                    <p>Primera prótesis con articulaciones controladas por el otro brazo del usuario, desarrollada después de las Guerras Napoleónicas.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">1945</div>
+                <div class="timeline-content">
+                    <h3>Era Moderna</h3>
+                    <p>Después de la Segunda Guerra Mundial, se desarrollan prótesis más funcionales, cómodas y livianas utilizando nuevos materiales como el aluminio.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">1980</div>
+                <div class="timeline-content">
+                    <h3>Prótesis Mioeléctricas</h3>
+                    <p>Se introducen prótesis controladas por señales eléctricas de los músculos, permitiendo movimientos más naturales y precisos mediante sensores.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-content">
+                    <h3>Era Digital</h3>
+                    <p>Incorporación de microchips, sensores avanzados, inteligencia artificial y conectividad en prótesis, revolucionando el control y la funcionalidad.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2025</div>
+                <div class="timeline-content">
+                    <h3>Prótesis Biónicas</h3>
+                    <p>Desarrollo de prótesis con conexión directa al sistema nervioso, permitiendo sensaciones táctiles y control mental. La impresión 3D personaliza cada dispositivo.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de Página -->
+    <footer>
+        <div class="footer-names">Bautista Calvo - Carmela Urbani</div>
+        <div class="footer-class">6to D Informática</div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
